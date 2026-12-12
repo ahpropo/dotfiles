@@ -1,0 +1,73 @@
+let pkgs = import <nixpkgs> {
+  config.allowUnfree = true;
+};
+
+in
+
+{
+  # Home Manager needs a bit of information about you and the paths it should
+  # manage.
+  home.username = "ahpropo";
+  home.homeDirectory = "/home/ahpropo/";
+
+  # This value determines the Home Manager release that your configuration is
+  # compatible with. This helps avoid breakage when a new Home Manager release
+  # introduces backwards incompatible changes.
+  #
+  # You should not change this value, even if you update Home Manager. If you do
+  # want to update the value, then make sure to first check the Home Manager
+  # release notes.
+  home.stateVersion = "25.05"; # Please read the comment before changing.
+
+  home.packages = with pkgs; [ 
+    obsidian
+    spotify
+    discord
+    firefox
+    google-chrome
+    haruna
+    davinci-resolve
+    blender
+    kdePackages.kolourpaint
+
+    # Neovim dependencies
+    ripgrep
+    fd
+    gnumake
+    gcc
+    unzip
+    curl
+    nodejs
+    go
+    ruby
+    fzf
+    wl-clipboard
+
+
+    # Languages dictionaries
+    hunspell
+    hunspellDicts.en_US
+    hunspellDicts.fr-moderne
+
+    # Fonts
+    cascadia-code
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    liberation_ttf
+    fira-code
+    fira-code-symbols
+    mplus-outline-fonts.githubRelease
+    dina-font
+  ];
+
+  fonts.fontconfig.enable = true;
+
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture
+      obs-multi-rtmp
+    ];
+  };
+}
