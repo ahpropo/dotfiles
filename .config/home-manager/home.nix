@@ -70,15 +70,18 @@
 
   programs.ssh = {
     enable = true;
-    addKeysToAgent = "yes";
+    enableDefaultConfig = false;
 
-    matchBlocks = {
-      "github.com" = {
-          hostname = "github.com";
-          user = "git";
-          identityFile = "~/.ssh/github";
-          identitiesOnly = true;
-        };
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
       };
+      "github.com" = {
+        hostname = "github.com";
+        user = "git";
+        identityFile = "~/.ssh/github";
+        identitiesOnly = true;
+      };
+    };
   };
 }
