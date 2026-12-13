@@ -13,7 +13,6 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./applications.nix
       <home-manager/nixos>
     ];
 
@@ -72,6 +71,9 @@ in
      home = homeDir;
      uid = 1000;
      packages = with pkgs; [
+       git
+       ghostty
+       neovim
        tree
      ];
    };

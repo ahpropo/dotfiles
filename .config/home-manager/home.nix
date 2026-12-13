@@ -67,4 +67,18 @@
   programs.claude-code = {
       enable = true;
   };
+
+  programs.ssh = {
+    enable = true;
+    addKeysToAgent = "yes";
+
+    matchBlocks = {
+      "github.com" = {
+          hostname = "github.com";
+          user = "git";
+          identityFile = "~/.ssh/github";
+          identitiesOnly = true;
+        };
+      };
+  };
 }
