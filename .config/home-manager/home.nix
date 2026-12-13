@@ -1,14 +1,7 @@
-let pkgs = import <nixpkgs> {
-  config.allowUnfree = true;
-};
-
-in
-
+{ pkgs, ... }:
 {
-  # Home Manager needs a bit of information about you and the paths it should
-  # manage.
-  home.username = "ahpropo";
-  home.homeDirectory = "/home/ahpropo/";
+  nixpkgs.config.allowUnfree = true;
+  targets.genericLinux.enable = true;
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -69,5 +62,9 @@ in
       obs-pipewire-audio-capture
       obs-multi-rtmp
     ];
+  };
+
+  programs.claude-code = {
+      enable = true;
   };
 }
