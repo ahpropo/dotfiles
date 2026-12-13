@@ -54,7 +54,24 @@
     dina-font
   ];
 
+  home.shellAliases = {
+    vi = "nvim";
+    vim = "nvim";
+  };
+
   fonts.fontconfig.enable = true;
+
+  programs.fish = {
+      enable = true;
+  };
+
+  programs.ghostty = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = {
+      command = "${pkgs.fish}/bin/fish";
+    };
+  };
 
   programs.obs-studio = {
     enable = true;
