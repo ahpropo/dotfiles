@@ -81,7 +81,7 @@ in
   environment.shellAliases = {
     vim = "nvim";
     vi = "nvim";
-  }
+  };
 
   home-manager.users.${username} = import "${homeDir}/.config/home-manager/home.nix";
 
