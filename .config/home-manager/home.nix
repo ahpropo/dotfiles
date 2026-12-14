@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   nixpkgs.config.allowUnfree = true;
   targets.genericLinux.enable = true;
@@ -52,6 +52,7 @@
     fira-code-symbols
     mplus-outline-fonts.githubRelease
     dina-font
+    fastfetch
   ];
 
   home.shellAliases = {
@@ -63,6 +64,11 @@
 
   programs.fish = {
       enable = true;
+  };
+
+  xdg.configFile."fish" = {
+    source = lib.mkForce ./fish;
+    recursive = true;
   };
 
   programs.ghostty = {
