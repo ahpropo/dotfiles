@@ -8,6 +8,10 @@ let
   homeDir = "/home/ahpropo";
 in
 {
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+  };
+
   nixpkgs.config.allowUnfree = true;
 
   imports =
@@ -131,6 +135,10 @@ in
       };
     };
   };
+
+  # Needed system-wide: nixos-rebuild evaluates as root, and home.nix loads
+  # the blender flake through builtins.getFlake.
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   nix.gc = {
     automatic = true;

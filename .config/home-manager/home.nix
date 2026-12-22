@@ -20,8 +20,8 @@
     google-chrome
     haruna
     davinci-resolve
-    blender
     kdePackages.kolourpaint
+    blender
 
     # Neovim dependencies
     ripgrep
