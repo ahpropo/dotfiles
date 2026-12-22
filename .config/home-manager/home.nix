@@ -1,4 +1,7 @@
 { pkgs, lib, ... }:
+let
+  blenderFlake = builtins.getFlake "path:${toString ./flakes/blender}";
+in
 {
   nixpkgs.config.allowUnfree = true;
   targets.genericLinux.enable = true;
@@ -21,7 +24,7 @@
     haruna
     davinci-resolve
     kdePackages.kolourpaint
-    blender
+    (blenderFlake.lib.mkBlender { inherit pkgs; })
 
     # Neovim dependencies
     ripgrep
